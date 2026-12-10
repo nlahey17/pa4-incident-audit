@@ -9,3 +9,9 @@ Symptom: test_summary_of_sample failed with assert 5.0 == 10.0 and the log test 
 Cause: summarize divided the sum of the up devices latencies by len(records) instead of len(up), including the down devices
 Fix: changed len(records) to len(up) in the summarize function
 Prevent: Add unit tests for every section of the summary to catch incorrect functions
+
+Fault 3: to_json not sorting the keys
+Sypmtom: test_to_json_sorts_the_keys fails, a and b values flipped
+Cause: sort_keys option was missing, docstring was incorrect
+Fix: added sort_keys=True to json.dumps in to_json in linkwatch.py
+Prevent: Tests already include the expected behavior, ensure the tests are run before commiting code
