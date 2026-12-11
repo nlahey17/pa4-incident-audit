@@ -48,3 +48,4 @@ Prevent: call tests directly
 
 Optional
 R1: the seed check in bytown.cfg expected "seed": 27, but linkwatch reports seed 20, changed 27 to 20 in bytown.cfg
+R2: the events.ndjson file was missing the index line for event id 35, inserted the line to match rest of document	
