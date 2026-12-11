@@ -15,3 +15,9 @@ Sypmtom: test_to_json_sorts_the_keys fails, a and b values flipped
 Cause: sort_keys option was missing, docstring was incorrect
 Fix: added sort_keys=True to json.dumps in to_json in linkwatch.py
 Prevent: Tests already include the expected behavior, ensure the tests are run before commiting code
+
+Fault 4: compose_yaml used wrong variable name
+Symptom: compose file sets DATAFILE=/add/data/links.log, but server.py looks for DATA_FILE, and never finds it
+Cause: variable name DATAFILE does not match expected DATA_FILE, but the default points to DATA_FILE, so the container still works
+Fix: Renamed DATAFILE in compose file to DATA_FILE
+Prevent: Keep variables defined in one file that's referenced everywhere to prevent spelling errors, or tests that include changing from the defaults
