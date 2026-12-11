@@ -33,3 +33,9 @@ Symptom: all references to linkwatch in ansible templates use lowercase linkwatc
 Cause: Ansible is case sensitive
 Fix: renamed the handler to lowercase to match the rest of the config
 Prevent: define a handler name in a variable and reference it with all uses
+
+Fault 7: dockerfile label uses $SEED before $SEED is declared
+Symptom: dockerfile starts with LABEL org.bytown.seed=$SEED, and declares $SEED on the next line, the label gets built with an undefined seed and ends up empty
+Cause: Docker lines are read in order, need to have seed variable before it's used
+Fix: Moved the $SEED = 20 line above the label line
+Prevent: keep declarations before the labels and rest of the file after FROM, inspect labels after building
