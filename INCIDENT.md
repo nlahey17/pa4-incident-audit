@@ -27,3 +27,9 @@ Symptom: in the package job, the build tags the image bytown-linkwatch:seed-$SEE
 Cause: Image tag mismatch, latest doesn't exist
 Fix: changed the docker run line in ci.yml to use bytown-linkwatch:seed-$SEED, matching the build tag
 Prevent: Same as fault 4, keep values as variables instead of hardcoded so states stay matched
+
+Fault 6: Ansible handler name not matching notify name
+Symptom: all references to linkwatch in ansible templates use lowercase linkwatch, but the Restart Linkwatch uses a capital L. Service won't be restarted with code changes
+Cause: Ansible is case sensitive
+Fix: renamed the handler to lowercase to match the rest of the config
+Prevent: define a handler name in a variable and reference it with all uses
