@@ -21,3 +21,9 @@ Symptom: compose file sets DATAFILE=/add/data/links.log, but server.py looks for
 Cause: variable name DATAFILE does not match expected DATA_FILE, but the default points to DATA_FILE, so the container still works
 Fix: Renamed DATAFILE in compose file to DATA_FILE
 Prevent: Keep variables defined in one file that's referenced everywhere to prevent spelling errors, or tests that include changing from the defaults
+
+Fault 5: CI runs an image tag that isn't built
+Symptom: in the package job, the build tags the image bytown-linkwatch:seed-$SEED but the step after runs bytown-linkwatch:latest, which does not exist, docker run fails with unable to find image
+Cause: Image tag mismatch, latest doesn't exist
+Fix: changed the docker run line in ci.yml to use bytown-linkwatch:seed-$SEED, matching the build tag
+Prevent: Same as fault 4, keep values as variables instead of hardcoded so states stay matched
