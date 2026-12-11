@@ -39,3 +39,9 @@ Symptom: dockerfile starts with LABEL org.bytown.seed=$SEED, and declares $SEED 
 Cause: Docker lines are read in order, need to have seed variable before it's used
 Fix: Moved the $SEED = 20 line above the label line
 Prevent: keep declarations before the labels and rest of the file after FROM, inspect labels after building
+
+Fault 8: Jenkins stage doesn't use virtual environment
+Symptom: Jenkins install stage makes a .venv and installs pytest into it, but the test stage runs a regular pytest -q, not the fresh one just installed. 
+Cause: virtualenv is made but unused, the test step ignores it
+Fix: Changed test step to .venv/bin/pytest -q
+Prevent: call tests directly 
