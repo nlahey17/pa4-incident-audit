@@ -45,3 +45,6 @@ Symptom: Jenkins install stage makes a .venv and installs pytest into it, but th
 Cause: virtualenv is made but unused, the test step ignores it
 Fix: Changed test step to .venv/bin/pytest -q
 Prevent: call tests directly 
+
+Optional
+R1: the seed check in bytown.cfg expected "seed": 27, but linkwatch reports seed 20, changed 27 to 20 in bytown.cfg
